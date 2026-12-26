@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0a10">
+    <meta name="description" content="Turn your next big idea into a clear video concept with All-in-One AI Studio.">
+    <title>All-in-One AI Studio — Make your next video</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0a10;
+        --surface: #12111a;
+        --surface-raised: #191722;
+        --text: #f5f2ff;
+        --muted: #aaa6b8;
+        --line: rgba(255, 255, 255, .1);
+        --violet: #9d7aff;
+        --mint: #9bf3d0;
+        --radius: 22px;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 50% -20%, rgba(112, 77, 211, .2), transparent 48rem),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+      a { color: inherit; text-decoration: none; }
+      button, textarea, select { font: inherit; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      .shell { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+      .topbar {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -.03em; }
+      .brand-mark {
+        width: 34px; height: 34px; display: grid; place-items: center;
+        border-radius: 11px; color: #171021;
+        background: linear-gradient(135deg, var(--mint), #b7a0ff);
+      }
+      .brand-mark svg { width: 19px; height: 19px; }
+      .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 14px; }
+      .nav-links a:hover, .text-link:hover { color: var(--text); }
+      .button {
+        min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center;
+        justify-content: center; gap: 9px; border: 1px solid transparent; border-radius: 12px;
+        background: var(--text); color: #15121c; font-weight: 700; font-size: 14px;
+        cursor: pointer; transition: transform .18s ease, background .18s ease;
+      }
+      .button:hover { transform: translateY(-2px); background: #ded3ff; }
+      .button:focus-visible, a:focus-visible, textarea:focus-visible, select:focus-visible {
+        outline: 2px solid var(--mint); outline-offset: 3px;
+      }
+      .button svg { width: 16px; height: 16px; }
+      .button.secondary { color: var(--text); background: transparent; border-color: var(--line); }
+      .button.secondary:hover { background: rgba(255, 255, 255, .07); }
+      .hero { padding: 88px 0 76px; text-align: center; }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px;
+        border: 1px solid rgba(157, 122, 255, .26); border-radius: 999px;
+        color: #d4c6ff; background: rgba(157, 122, 255, .08); font-size: 12px; font-weight: 650;
+      }
+      .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+      h1 { max-width: 850px; margin: 22px auto 18px; font-size: clamp(44px, 7vw, 78px); line-height: 1.04; letter-spacing: -.065em; }
+      .gradient-text { color: transparent; background: linear-gradient(95deg, #c8b6ff 10%, #9bf3d0 95%); background-clip: text; -webkit-background-clip: text; }
+      .hero-copy { max-width: 590px; margin: 0 auto; color: var(--muted); font-size: 17px; }
+      .hero-actions { display: flex; justify-content: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+      .note { color: #858092; font-size: 12px; margin-top: 15px; }
+      .studio {
+        position: relative; max-width: 900px; margin: 0 auto; padding: 1px;
+        border-radius: 24px; background: linear-gradient(135deg, rgba(157, 122, 255, .55), rgba(155, 243, 208, .18), rgba(255, 255, 255, .08));
+        box-shadow: 0 28px 100px rgba(0, 0, 0, .45), 0 0 65px rgba(126, 91, 216, .12);
+        text-align: left;
+      }
+      .studio-inner { padding: 22px; border-radius: 23px; background: #111019; }
+      .studio-head { display: flex; justify-content: space-between; align-items: center; padding: 0 2px 18px; }
+      .studio-title { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
+      .studio-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: var(--mint); background: rgba(155, 243, 208, .09); }
+      .studio-icon svg { width: 16px; }
+      .status { display: inline-flex; align-items: center; gap: 7px; color: #a6a1b1; font-size: 11px; }
+      .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+      .prompt-box { padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: #171620; }
+      .prompt-box label { display: block; margin-bottom: 10px; color: #ddd8e9; font-size: 12px; font-weight: 650; }
+      textarea {
+        width: 100%; min-height: 88px; resize: vertical; padding: 0; border: 0; outline: 0;
+        color: var(--text); background: transparent; font-size: 15px; line-height: 1.6;
+      }
+      textarea::placeholder { color: #716d7d; }
+      .prompt-options { display: flex; align-items: end; gap: 12px; margin-top: 14px; }
+      .field { flex: 1; min-width: 0; }
+      .field label { margin: 0 0 7px; color: #9792a4; font-size: 11px; }
+      select {
+        width: 100%; min-height: 40px; padding: 0 32px 0 12px; border: 1px solid var(--line);
+        border-radius: 10px; color: #e8e3f1; background: #1e1c27;
+      }
+      .prompt-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 10px; }
+      .hint { color: #827d8f; font-size: 11px; }
+      .button.small { min-height: 38px; padding: 0 13px; font-size: 12px; }
+      .output {
+        display: none; margin-top: 14px; padding: 15px; border: 1px solid rgba(155, 243, 208, .2);
+        border-radius: 12px; background: rgba(155, 243, 208, .045);
+      }
+      .output.visible { display: block; }
+      .output-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 8px; }
+      .output-head strong { color: var(--mint); font-size: 12px; }
+      .output p { margin: 0; color: #d0cbd8; font-size: 13px; white-space: pre-wrap; }
+      .copy-button { border: 0; padding: 4px 0; color: #c7b8ff; background: none; font-size: 11px; cursor: pointer; }
+      .section { padding: 88px 0; }
+      .section-heading { max-width: 600px; margin: 0 auto 34px; text-align: center; }
+      .section-heading h2 { margin: 0 0 10px; font-size: clamp(30px, 4vw, 43px); letter-spacing: -.05em; line-height: 1.12; }
+      .section-heading p { margin: 0; color: var(--muted); font-size: 15px; }
+      .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .feature {
+        min-height: 205px; padding: 22px; border: 1px solid var(--line); border-radius: 17px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .012));
+      }
+      .feature-icon { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 21px; border-radius: 12px; color: var(--mint); background: rgba(155, 243, 208, .08); }
+      .feature:nth-child(2) .feature-icon, .feature:nth-child(5) .feature-icon { color: #bea7ff; background: rgba(157, 122, 255, .12); }
+      .feature:nth-child(3) .feature-icon, .feature:nth-child(6) .feature-icon { color: #ffcc91; background: rgba(255, 185, 110, .1); }
+      .feature-icon svg { width: 18px; height: 18px; }
+      .feature h3 { margin: 0 0 7px; font-size: 15px; letter-spacing: -.02em; }
+      .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+      .workflow {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; overflow: hidden;
+        border: 1px solid var(--line); border-radius: 18px; background: var(--line);
+      }
+      .step { min-height: 155px; padding: 23px; background: var(--surface); }
+      .step-number { color: var(--mint); font-size: 11px; font-weight: 750; letter-spacing: .12em; }
+      .step h3 { margin: 14px 0 6px; font-size: 15px; }
+      .step p { margin: 0; color: var(--muted); font-size: 13px; }
+      .closing { padding: 0 0 80px; }
+      .closing-card {
+        padding: 38px 24px; border: 1px solid rgba(157, 122, 255, .22); border-radius: var(--radius);
+        background: radial-gradient(ellipse at 50% -80%, rgba(157, 122, 255, .25), transparent 65%), #13111b;
+        text-align: center;
+      }
+      .closing-card h2 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.05em; }
+      .closing-card p { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+      footer { border-top: 1px solid var(--line); padding: 22px 0; color: #827d8f; font-size: 11px; }
+      .footer-inner { display: flex; justify-content: space-between; gap: 15px; }
+      .footer-inner a { color: #aaa4b7; }
+
+      @media (max-width: 700px) {
+        .shell { width: min(100% - 28px, 560px); }
+        .topbar { height: 66px; }
+        .nav-links { gap: 16px; font-size: 12px; }
+        .nav-links a:nth-child(2) { display: none; }
+        .nav-links .button { min-height: 38px; padding-inline: 12px; font-size: 12px; }
+        .hero { padding: 66px 0 54px; }
+        .hero-copy { font-size: 15px; }
+        .studio-inner { padding: 15px; }
+        .prompt-box { padding: 14px; }
+        .prompt-options { flex-wrap: wrap; }
+        .field { flex-basis: calc(50% - 6px); }
+        .prompt-options .button { width: 100%; }
+        .features { grid-template-columns: 1fr 1fr; gap: 10px; }
+        .feature { min-height: 190px; padding: 17px; }
+        .workflow { grid-template-columns: 1fr; }
+        .step { min-height: 0; }
+        .section { padding: 64px 0; }
+        .closing { padding-bottom: 55px; }
+      }
+      @media (max-width: 420px) {
+        .features { grid-template-columns: 1fr; }
+        .feature { min-height: 0; }
+        .feature-icon { margin-bottom: 13px; }
+        .hint { max-width: 145px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell topbar">
+      <a class="brand" href="#" aria-label="All-in-One AI Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m13.1 2-8 11h5l-.8 9 8.4-12h-5.1l.5-8Z" fill="currentColor"/></svg>
+        </span>
+        <span>All-in-One <span class="gradient-text">AI Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#studio">Prompt lab</a>
+        <a href="#features">Explore</a>
+        <a class="button" href="#studio">Try the prompt lab <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="shell hero">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT VIDEO STARTS HERE</span>
+        <h1>Big ideas deserve<br><span class="gradient-text">a whole studio.</span></h1>
+        <p class="hero-copy">Shape your video idea into a clear creative brief. Plan the story, find the look, and get your next project moving—all in one place.</p>
+        <div class="hero-actions">
+          <a class="button" href="#studio">Build a video prompt <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#features">Explore the studio</a>
+        </div>
+        <p class="note">A simple place to turn “what if?” into “what’s next?”</p>
+
+        <div class="studio" id="studio">
+          <div class="studio-inner">
+            <div class="studio-head">
+              <div class="studio-title">
+                <span class="studio-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-9Z" stroke="currentColor" stroke-width="1.7"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg></span>
+                Prompt lab
+              </div>
+              <span class="status">Ready for your idea</span>
+            </div>
+            <div class="prompt-box">
+              <label for="idea">What video do you want to make?</label>
+              <textarea id="idea" placeholder="A tiny astronaut discovers a garden growing on the moon..."></textarea>
+              <div class="prompt-options">
+                <div class="field">
+                  <label for="style">Visual style</label>
+                  <select id="style">
+                    <option>Cinematic</option>
+                    <option>Dreamy and surreal</option>
+                    <option>Bright and playful</option>
+                    <option>Documentary</option>
+                    <option>Anime inspired</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="format">Video format</label>
+                  <select id="format">
+                    <option>Short video · 9:16</option>
+                    <option>Landscape · 16:9</option>
+                    <option>Square · 1:1</option>
+                  </select>
+                </div>
+                <button class="button small" id="build-prompt" type="button">
+                  Build my prompt <span aria-hidden="true">✦</span>
+                </button>
+              </div>
+            </div>
+            <div class="output" id="output" aria-live="polite">
+              <div class="output-head">
+                <strong>Your video brief</strong>
+                <button class="copy-button" id="copy-prompt" type="button">Copy brief</button>
+              </div>
+              <p id="result"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell section" id="features">
+        <div class="section-heading">
+          <h2>Everything around the idea.</h2>
+          <p>Make the creative parts feel less scattered—from the first spark to a plan you can take into production.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-13Z" stroke="currentColor" stroke-width="1.6"/><path d="M8 8h8M8 12h5M8 16h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <h3>Scripts & story ideas</h3><p>Find a compelling angle, shape the story, and give your video a strong beginning.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z" fill="currentColor"/></svg></span>
+            <h3>Visual direction</h3><p>Describe the mood, setting, and visual details so your concept has a distinct look.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Z" stroke="currentColor" stroke-width="1.6"/><path d="m10 8.5 5 3.5-5 3.5v-7Z" fill="currentColor"/></svg></span>
+            <h3>Video prompts</h3><p>Turn a rough thought into a structured brief you can refine for your creative workflow.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Shot-by-shot planning</h3><p>Break a bigger idea into scenes and make the next steps easier to see.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18V9m5 9V5m6 13v-6m5 6V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2 21h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <h3>Social-ready formats</h3><p>Keep vertical, square, and landscape framing in mind from the very start.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <h3>One creative workspace</h3><p>Keep your concepts, creative direction, and production thinking connected.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell section">
+        <div class="section-heading">
+          <h2>From first thought to first frame.</h2>
+          <p>A lighter workflow for getting your next video off the ground.</p>
+        </div>
+        <div class="workflow">
+          <article class="step"><span class="step-number">01 / IMAGINE</span><h3>Start with a spark</h3><p>Type the rough version. It doesn't need to be perfect.</p></article>
+          <article class="step"><span class="step-number">02 / SHAPE</span><h3>Give it a direction</h3><p>Choose a look and format, then turn the idea into a useful brief.</p></article>
+          <article class="step"><span class="step-number">03 / CREATE</span><h3>Take it into your workflow</h3><p>Copy your brief and use it to guide your next creative step.</p></article>
+        </div>
+      </section>
+
+      <section class="shell closing">
+        <div class="closing-card">
+          <h2>Your next idea is worth making.</h2>
+          <p>Give it a starting point in the prompt lab.</p>
+          <a class="button" href="#studio">Start with an idea <span aria-hidden="true">↑</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-inner">
+        <span>© <span id="year"></span> All-in-One AI Studio</span>
+        <span>Made for the ideas you can't stop thinking about.</span>
+      </div>
+    </footer>
+    <script>
+      const idea = document.querySelector("#idea");
+      const style = document.querySelector("#style");
+      const format = document.querySelector("#format");
+      const output = document.querySelector("#output");
+      const result = document.querySelector("#result");
+      const copyButton = document.querySelector("#copy-prompt");
+
+      document.querySelector("#year").textContent = new Date().getFullYear();
+
+      document.querySelector("#build-prompt").addEventListener("click", () => {
+        const concept = idea.value.trim();
+        if (!concept) {
+          idea.focus();
+          idea.placeholder = "Add a video idea first, then build your brief...";
+          return;
+        }
+        result.textContent = `Create a ${style.value.toLowerCase()} video in ${format.value.toLowerCase()} format.\n\nConcept: ${concept}\n\nShow the idea clearly with a strong opening image, purposeful scene progression, expressive lighting, and a memorable closing shot. Keep the visual direction consistent throughout.`;
+        output.classList.add("visible");
+        output.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(result.textContent);
+          copyButton.textContent = "Copied!";
+          window.setTimeout(() => { copyButton.textContent = "Copy brief"; }, 1600);
+        } catch (error) {
+          copyButton.textContent = "Select and copy the brief";
+        }
+      });
+    </script>
+  </body>
+</html>
